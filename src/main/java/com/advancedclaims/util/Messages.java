@@ -55,7 +55,7 @@ public class Messages {
         return get(key, color, args).decoration(TextDecoration.ITALIC, false);
     }
 
-    public Component title(String key) {
-        return Component.text(raw(key));
+    public Component title(String key, Object... args) {
+        return Component.text(raw(key, args));
     }
 }

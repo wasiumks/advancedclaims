@@ -1,8 +1,6 @@
 package com.advancedclaims;
 
-import com.advancedclaims.command.ClaimCommand;
-import com.advancedclaims.command.MenuCommand;
-import com.advancedclaims.command.MoneyCommand;
+import com.advancedclaims.command.MainCommand;
 import com.advancedclaims.gui.MenuGUI;
 import com.advancedclaims.listener.ClaimListener;
 import com.advancedclaims.persistence.DatabaseManager;
@@ -22,25 +20,18 @@ public class AdvancedClaims extends JavaPlugin {
     public void onEnable() {
         saveDefaultConfig();
 
-        // Infrastructure
         String lang = getConfig().getString("settings.language", "pl");
         Messages messages = new Messages(this, lang);
         DatabaseManager db = new DatabaseManager(this, getConfig());
 
-        // Services
         ClaimService claimService = new ClaimService(db);
         EconomyService economyService = new EconomyService(db);
         AdminService adminService = new AdminService(db, getConfig().getString("super-admin", ""));
 
-        // GUI
         MenuGUI menuGUI = new MenuGUI(this, claimService, economyService, adminService, messages);
 
-        // Commands
-        getCommand("claim").setExecutor(new ClaimCommand(this, claimService, economyService, adminService, menuGUI, messages));
-        getCommand("money").setExecutor(new MoneyCommand(economyService, messages));
-        getCommand("menu").setExecutor(new MenuCommand(menuGUI, messages));
+        getCommand("advcl").setExecutor(new MainCommand(this, claimService, economyService, adminService, menuGUI, messages));
 
-        // Listeners
         getServer().getPluginManager().registerEvents(new ClaimListener(claimService, messages, selections), this);
         getServer().getPluginManager().registerEvents(menuGUI, this);
 

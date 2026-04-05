@@ -19,6 +19,8 @@ settings:
   tool-material: "WOODEN_AXE"
   expand-price-per-block: 10.0
   extend-price: 200.0
-  claim-duration-days: 30
+  claim-duration-days: 60
   max-claim-size-x: 300
   max-claim-size-z: 300
+  teleport-price: 50.0
+  teleport-daily-limit: 5

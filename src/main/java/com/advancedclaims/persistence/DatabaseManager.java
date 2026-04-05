@@ -1,14 +1,14 @@
 package com.advancedclaims.persistence;
 
 import com.advancedclaims.domain.ClaimData;
+import com.advancedclaims.domain.ClaimFlag;
+import com.advancedclaims.domain.MemberPermission;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.io.File;
 import java.sql.*;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.UUID;
+import java.util.*;
 
 public class DatabaseManager {
     private Connection connection;
@@ -45,9 +45,19 @@ public class DatabaseManager {
             stmt.execute("CREATE TABLE IF NOT EXISTS claims (id VARCHAR(36) PRIMARY KEY, owner VARCHAR(36), minX INT, minY INT, minZ INT, maxX INT, maxY INT, maxZ INT, expires_at BIGINT DEFAULT 0)");
             stmt.execute("CREATE TABLE IF NOT EXISTS claim_coops (claim_id VARCHAR(36), player_uuid VARCHAR(36), PRIMARY KEY (claim_id, player_uuid))");
             stmt.execute("CREATE TABLE IF NOT EXISTS admins (player_uuid VARCHAR(36) PRIMARY KEY)");
+            stmt.execute("CREATE TABLE IF NOT EXISTS claim_flags (claim_id VARCHAR(36), flag VARCHAR(32), enabled BOOLEAN, PRIMARY KEY (claim_id, flag))");
+            stmt.execute("CREATE TABLE IF NOT EXISTS member_permissions (claim_id VARCHAR(36), player_uuid VARCHAR(36), permission VARCHAR(32), PRIMARY KEY (claim_id, player_uuid, permission))");
+            stmt.execute("CREATE TABLE IF NOT EXISTS teleport_usage (player_uuid VARCHAR(36), usage_date VARCHAR(10), count INT, PRIMARY KEY (player_uuid, usage_date))");
         } catch (SQLException e) { e.printStackTrace(); }
         try (Statement stmt = connection.createStatement()) {
             stmt.execute("ALTER TABLE claims ADD COLUMN expires_at BIGINT DEFAULT 0");
+        } catch (SQLException ignored) {}
+        try (Statement stmt = connection.createStatement()) {
+            stmt.execute("ALTER TABLE claims ADD COLUMN spawn_x DOUBLE DEFAULT 0");
+            stmt.execute("ALTER TABLE claims ADD COLUMN spawn_y DOUBLE DEFAULT 0");
+            stmt.execute("ALTER TABLE claims ADD COLUMN spawn_z DOUBLE DEFAULT 0");
+            stmt.execute("ALTER TABLE claims ADD COLUMN spawn_yaw FLOAT DEFAULT 0");
+            stmt.execute("ALTER TABLE claims ADD COLUMN has_spawn BOOLEAN DEFAULT 0");
         } catch (SQLException ignored) {}
     }
 
@@ -103,6 +113,11 @@ public class DatabaseManager {
                 for (String uuid : loadCoopMembers(id)) {
                     claim.addCoopMember(uuid);
                 }
+                if (rs.getBoolean("has_spawn")) {
+                    claim.setSpawn(rs.getDouble("spawn_x"), rs.getDouble("spawn_y"), rs.getDouble("spawn_z"), rs.getFloat("spawn_yaw"));
+                }
+                loadClaimFlags(claim);
+                loadMemberPermissions(claim);
                 claims.add(claim);
             }
         } catch (SQLException e) { e.printStackTrace(); }
@@ -182,5 +197,104 @@ public class DatabaseManager {
             while (rs.next()) admins.add(rs.getString("player_uuid"));
         } catch (SQLException e) { e.printStackTrace(); }
         return admins;
+    }
+
+    // === Claim Flags ===
+
+    private void loadClaimFlags(ClaimData claim) {
+        String sql = "SELECT flag, enabled FROM claim_flags WHERE claim_id=?";
+        try (PreparedStatement ps = connection.prepareStatement(sql)) {
+            ps.setString(1, claim.id());
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                try {
+                    ClaimFlag flag = ClaimFlag.valueOf(rs.getString("flag"));
+                    claim.setFlag(flag, rs.getBoolean("enabled"));
+                } catch (IllegalArgumentException ignored) {}
+            }
+        } catch (SQLException e) { e.printStackTrace(); }
+    }
+
+    public void saveClaimFlag(String claimId, ClaimFlag flag, boolean enabled) {
+        String sql = "INSERT OR REPLACE INTO claim_flags (claim_id, flag, enabled) VALUES (?, ?, ?)";
+        try (PreparedStatement ps = connection.prepareStatement(sql)) {
+            ps.setString(1, claimId);
+            ps.setString(2, flag.name());
+            ps.setBoolean(3, enabled);
+            ps.executeUpdate();
+        } catch (SQLException e) { e.printStackTrace(); }
+    }
+
+    // === Member Permissions ===
+
+    private void loadMemberPermissions(ClaimData claim) {
+        String sql = "SELECT player_uuid, permission FROM member_permissions WHERE claim_id=?";
+        try (PreparedStatement ps = connection.prepareStatement(sql)) {
+            ps.setString(1, claim.id());
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                String uuid = rs.getString("player_uuid");
+                try {
+                    MemberPermission perm = MemberPermission.valueOf(rs.getString("permission"));
+                    claim.setMemberPermission(uuid, perm, true);
+                } catch (IllegalArgumentException ignored) {}
+            }
+        } catch (SQLException e) { e.printStackTrace(); }
+    }
+
+    public void saveMemberPermission(String claimId, String playerUUID, MemberPermission perm, boolean granted) {
+        if (granted) {
+            String sql = "INSERT OR IGNORE INTO member_permissions (claim_id, player_uuid, permission) VALUES (?, ?, ?)";
+            try (PreparedStatement ps = connection.prepareStatement(sql)) {
+                ps.setString(1, claimId); ps.setString(2, playerUUID); ps.setString(3, perm.name());
+                ps.executeUpdate();
+            } catch (SQLException e) { e.printStackTrace(); }
+        } else {
+            String sql = "DELETE FROM member_permissions WHERE claim_id=? AND player_uuid=? AND permission=?";
+            try (PreparedStatement ps = connection.prepareStatement(sql)) {
+                ps.setString(1, claimId); ps.setString(2, playerUUID); ps.setString(3, perm.name());
+                ps.executeUpdate();
+            } catch (SQLException e) { e.printStackTrace(); }
+        }
+    }
+
+    public void deleteAllMemberPermissions(String claimId, String playerUUID) {
+        String sql = "DELETE FROM member_permissions WHERE claim_id=? AND player_uuid=?";
+        try (PreparedStatement ps = connection.prepareStatement(sql)) {
+            ps.setString(1, claimId); ps.setString(2, playerUUID);
+            ps.executeUpdate();
+        } catch (SQLException e) { e.printStackTrace(); }
+    }
+
+    // === Claim Spawn ===
+
+    public void saveClaimSpawn(String claimId, double x, double y, double z, float yaw) {
+        String sql = "UPDATE claims SET spawn_x=?, spawn_y=?, spawn_z=?, spawn_yaw=?, has_spawn=1 WHERE id=?";
+        try (PreparedStatement ps = connection.prepareStatement(sql)) {
+            ps.setDouble(1, x); ps.setDouble(2, y); ps.setDouble(3, z);
+            ps.setFloat(4, yaw); ps.setString(5, claimId);
+            ps.executeUpdate();
+        } catch (SQLException e) { e.printStackTrace(); }
+    }
+
+    // === Teleport Usage ===
+
+    public int getTeleportUsage(String playerUUID, String date) {
+        String sql = "SELECT count FROM teleport_usage WHERE player_uuid=? AND usage_date=?";
+        try (PreparedStatement ps = connection.prepareStatement(sql)) {
+            ps.setString(1, playerUUID); ps.setString(2, date);
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) return rs.getInt("count");
+        } catch (SQLException e) { e.printStackTrace(); }
+        return 0;
+    }
+
+    public void incrementTeleportUsage(String playerUUID, String date) {
+        String sql = "INSERT OR REPLACE INTO teleport_usage (player_uuid, usage_date, count) VALUES (?, ?, COALESCE((SELECT count FROM teleport_usage WHERE player_uuid=? AND usage_date=?), 0) + 1)";
+        try (PreparedStatement ps = connection.prepareStatement(sql)) {
+            ps.setString(1, playerUUID); ps.setString(2, date);
+            ps.setString(3, playerUUID); ps.setString(4, date);
+            ps.executeUpdate();
+        } catch (SQLException e) { e.printStackTrace(); }
     }
 }

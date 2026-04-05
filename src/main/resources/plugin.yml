@@ -6,22 +6,17 @@ api-version: '1.21.1'
 load: POSTWORLD
 
 commands:
-  claim:
-    description: "Claim management - create, expand, coop, extend, admin"
+  advcl:
+    description: "AdvancedClaims - land protection plugin"
     usage: |
-      /claim - Buy selected claim
-      /claim expand <nr> <north/south/east/west> <blocks> - Expand claim
-      /claim coop add/remove <nr> <player> - Manage trusted players
-      /claim extend <nr> - Extend claim duration
-      /claim admin - Open admin panel (admins only)
-  money:
-    description: "Economy - check balance or manage player money (OP)"
-    usage: |
-      /money - Check your balance
-      /money add <player> <amount> - Add money (OP)
-      /money set <player> <amount> - Set balance (OP)
-  menu:
-    description: "GUI menu and claim visualization"
-    usage: |
-      /menu - Open management GUI
-      /menu show <nr> - Toggle claim border particles
+      /advcl - Open GUI menu
+      /advcl help - Show all commands
+      /advcl claim - Buy selected claim
+      /advcl claim expand <nr> <direction> <blocks>
+      /advcl claim coop add/remove <nr> <player>
+      /advcl claim extend <nr>
+      /advcl claim sethome <nr>
+      /advcl money - Check balance
+      /advcl money add/set <player> <amount>
+      /advcl show <nr> - Toggle claim borders
+      /advcl admin - Admin panel

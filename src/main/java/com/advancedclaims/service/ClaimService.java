@@ -1,12 +1,13 @@
 package com.advancedclaims.service;
 
 import com.advancedclaims.domain.ClaimData;
+import com.advancedclaims.domain.ClaimFlag;
+import com.advancedclaims.domain.MemberPermission;
 import com.advancedclaims.persistence.DatabaseManager;
 import com.advancedclaims.util.SpatialUtil;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID;
 
 public class ClaimService {
     private final List<ClaimData> activeClaims;
@@ -62,5 +63,43 @@ public class ClaimService {
     public void removeCoopMember(ClaimData claim, String playerUUID) {
         claim.removeCoopMember(playerUUID);
         db.removeCoopMember(claim.id(), playerUUID);
+        db.deleteAllMemberPermissions(claim.id(), playerUUID);
+    }
+
+    // === Claim flags ===
+
+    public void toggleFlag(ClaimData claim, ClaimFlag flag) {
+        boolean newValue = !claim.getFlag(flag);
+        claim.setFlag(flag, newValue);
+        db.saveClaimFlag(claim.id(), flag, newValue);
+    }
+
+    // === Member permissions ===
+
+    public void toggleMemberPermission(ClaimData claim, String uuid, MemberPermission perm) {
+        boolean current = claim.hasMemberPermission(uuid, perm);
+        claim.setMemberPermission(uuid, perm, !current);
+        db.saveMemberPermission(claim.id(), uuid, perm, !current);
+    }
+
+    // === Spawn ===
+
+    public void setSpawn(ClaimData claim, double x, double y, double z, float yaw) {
+        claim.setSpawn(x, y, z, yaw);
+        db.saveClaimSpawn(claim.id(), x, y, z, yaw);
+    }
+
+    // === Teleport usage ===
+
+    public int getTeleportUsageToday(String playerUUID) {
+        return db.getTeleportUsage(playerUUID, todayDate());
+    }
+
+    public void recordTeleportUsage(String playerUUID) {
+        db.incrementTeleportUsage(playerUUID, todayDate());
+    }
+
+    private String todayDate() {
+        return java.time.LocalDate.now().toString();
     }
 }
