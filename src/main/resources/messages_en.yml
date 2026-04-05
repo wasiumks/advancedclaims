@@ -1,0 +1,90 @@
+# AdvancedClaims - Messages (English)
+# Use {0}, {1}, {2}... as placeholders
+
+# === General ===
+no-permission: "No permission!"
+no-permission-admin: "No permission! You must be a plugin admin."
+player-only: "This command can only be used as a player!"
+player-not-online: "Player is not online!"
+number-error: "Error! Value must be a number."
+
+# === Claim - creation ===
+claim-select-two-points: "You must select two points with the axe!"
+claim-no-money: "Not enough money! You need ${0}"
+claim-too-large: "Claim too large! Max dimensions: {0}x{1} (Yours: {2}x{3})"
+claim-bought: "Claim purchased! Expires: {0}"
+claim-not-found: "You don't have claim #{0}"
+claim-point-set: "Point {0} set."
+claim-protected: "This is not your claim!"
+
+# === Claim - expand ===
+expand-usage: "Usage: /claim expand <nr> <north/south/east/west> <blocks>"
+expand-invalid-numbers: "Claim number and block count must be numbers!"
+expand-positive-blocks: "Block count must be positive!"
+expand-invalid-direction: "Direction: north, south, east, west"
+expand-no-money: "You need ${0} to expand!"
+expand-exceeds-limit: "Expansion would exceed max dimensions! ({0}x{1})"
+expand-collision: "Expansion collides with another claim!"
+expand-success: "Expanded claim #{0} by {1} blocks {2} (-${3})"
+
+# === Claim - coop ===
+coop-usage: "Usage: /claim coop add/remove <nr> <player>"
+coop-claim-number-error: "Claim number must be a number!"
+coop-already-added: "This player is already added to the claim!"
+coop-added: "Added {0} to claim #{1}"
+coop-added-target: "You were added to {0}'s claim!"
+coop-not-member: "This player is not on the trusted list!"
+coop-removed: "Removed {0} from claim #{1}"
+coop-removed-target: "You were removed from {0}'s claim"
+
+# === Claim - extend ===
+extend-usage: "Usage: /claim extend <nr>"
+extend-number-error: "Claim number must be a number!"
+extend-no-money: "You need ${0} to extend!"
+extend-success: "Extended claim #{0}! New expiration: {1}"
+
+# === Claim - help ===
+claim-usage: "Usage: /claim | /claim expand | /claim coop | /claim extend | /claim admin"
+
+# === Money ===
+money-balance: "Your current balance: ${0}"
+money-no-permission: "You don't have permission to manage money!"
+money-added: "Added ${0} to {1}'s account"
+money-added-target: "You received ${0} from an administrator!"
+money-set: "Set {0}'s balance to ${1}"
+money-set-target: "Your balance was changed by an administrator to ${0}"
+money-usage: "Usage: /money | /money add <player> <amount> | /money set <player> <amount>"
+
+# === Menu / GUI ===
+gui-title-main: "Management"
+gui-title-claims: "My Claims"
+gui-title-admin: "Admin Panel"
+gui-title-add-admin: "Add Admin"
+gui-balance: "Balance: ${0}"
+gui-my-claims: "My Claims"
+gui-claim-name: "Claim #{0}"
+gui-claim-from: "From: {0}, {1}, {2}"
+gui-claim-to: "To: {0}, {1}, {2}"
+gui-claim-area: "Area: {0} blocks"
+gui-claim-coop-count: "Trusted: {0} players"
+gui-claim-expired: "EXPIRED!"
+gui-claim-expires-soon: "Expires: {0} (soon!)"
+gui-claim-expires: "Expires: {0}"
+gui-click-teleport: "Click to teleport"
+gui-teleported: "Teleported to claim #{0}"
+gui-max-size-x: "Max size X"
+gui-max-size-z: "Max size Z"
+gui-value: "Value: {0}"
+gui-click-remove: "Click to remove"
+gui-add-admin: "Add admin"
+gui-admin-removed: "Removed admin: {0}"
+gui-admin-added: "Added admin: {0}"
+
+# === Menu show ===
+menu-show-usage: "Usage: /menu show <claim number>"
+menu-show-not-found: "You don't have claim #{0}"
+menu-show-off: "Disabled claim #{0} highlight"
+menu-show-on: "Enabled claim #{0} highlight"
+
+# === Plugin ===
+plugin-enabled: "AdvancedClaims 1.21.1 Active!"

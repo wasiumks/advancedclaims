@@ -1,0 +1,27 @@
+name: AdvancedClaims
+version: '$version'
+
+main: com.advancedclaims.AdvancedClaims
+api-version: '1.21.1'
+load: POSTWORLD
+
+commands:
+  claim:
+    description: "Claim management - create, expand, coop, extend, admin"
+    usage: |
+      /claim - Buy selected claim
+      /claim expand <nr> <north/south/east/west> <blocks> - Expand claim
+      /claim coop add/remove <nr> <player> - Manage trusted players
+      /claim extend <nr> - Extend claim duration
+      /claim admin - Open admin panel (admins only)
+  money:
+    description: "Economy - check balance or manage player money (OP)"
+    usage: |
+      /money - Check your balance
+      /money add <player> <amount> - Add money (OP)
+      /money set <player> <amount> - Set balance (OP)
+  menu:
+    description: "GUI menu and claim visualization"
+    usage: |
+      /menu - Open management GUI
+      /menu show <nr> - Toggle claim border particles

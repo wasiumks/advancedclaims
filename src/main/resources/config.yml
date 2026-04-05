@@ -1,0 +1,24 @@
+database:
+  # Wybierz 'sqlite' lub 'mysql'
+  type: "sqlite"
+
+  mysql:
+    host: "localhost"
+    port: 3306
+    database: "minecraft_db"
+    username: "root"
+    password: "password"
+
+# UUID super admina — ustaw tutaj swoje UUID (np. z https://mcuuid.net)
+super-admin: ""
+
+settings:
+  # Jezyk wiadomosci: pl, en (lub wlasny plik messages_XX.yml)
+  language: "pl"
+  claim-price: 500.0
+  tool-material: "WOODEN_AXE"
+  expand-price-per-block: 10.0
+  extend-price: 200.0
+  claim-duration-days: 30
+  max-claim-size-x: 300
+  max-claim-size-z: 300

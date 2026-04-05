@@ -1,0 +1,90 @@
+# AdvancedClaims - Wiadomosci (Polski)
+# Uzyj {0}, {1}, {2}... jako placeholdery
+
+# === Ogolne ===
+no-permission: "Brak uprawnien!"
+no-permission-admin: "Brak uprawnien! Musisz byc adminem pluginu."
+player-only: "Te komende mozesz uzyc tylko jako gracz!"
+player-not-online: "Gracz nie jest online!"
+number-error: "Blad! Wartosc musi byc liczba."
+
+# === Claim - tworzenie ===
+claim-select-two-points: "Musisz zaznaczyc dwa punkty toporkiem!"
+claim-no-money: "Nie masz pieniedzy! Potrzebujesz ${0}"
+claim-too-large: "Dzialka za duza! Max wymiary: {0}x{1} (Twoja: {2}x{3})"
+claim-bought: "Dzialka kupiona! Wygasa: {0}"
+claim-not-found: "Nie masz dzialki o numerze #{0}"
+claim-point-set: "Punkt {0} ustawiony."
+claim-protected: "To nie Twoja dzialka!"
+
+# === Claim - expand ===
+expand-usage: "Uzycie: /claim expand <nr> <north/south/east/west> <bloki>"
+expand-invalid-numbers: "Numer dzialki i ilosc blokow musza byc liczbami!"
+expand-positive-blocks: "Ilosc blokow musi byc dodatnia!"
+expand-invalid-direction: "Kierunek: north, south, east, west"
+expand-no-money: "Potrzebujesz ${0} na rozszerzenie!"
+expand-exceeds-limit: "Po rozszerzeniu dzialka przekroczy max wymiary! ({0}x{1})"
+expand-collision: "Rozszerzenie koliduje z inna dzialka!"
+expand-success: "Rozszerzono dzialke #{0} o {1} blokow na {2} (-${3})"
+
+# === Claim - coop ===
+coop-usage: "Uzycie: /claim coop add/remove <nr> <gracz>"
+coop-claim-number-error: "Numer dzialki musi byc liczba!"
+coop-already-added: "Ten gracz juz jest dodany do dzialki!"
+coop-added: "Dodano {0} do dzialki #{1}"
+coop-added-target: "Zostales dodany do dzialki gracza {0}!"
+coop-not-member: "Ten gracz nie jest na liscie zaufanych!"
+coop-removed: "Usunieto {0} z dzialki #{1}"
+coop-removed-target: "Zostales usuniety z dzialki gracza {0}"
+
+# === Claim - extend ===
+extend-usage: "Uzycie: /claim extend <nr>"
+extend-number-error: "Numer dzialki musi byc liczba!"
+extend-no-money: "Potrzebujesz ${0} na przedluzenie!"
+extend-success: "Przedluzono dzialke #{0}! Nowa data wygasniecia: {1}"
+
+# === Claim - help ===
+claim-usage: "Uzycie: /claim | /claim expand | /claim coop | /claim extend | /claim admin"
+
+# === Money ===
+money-balance: "Twoje aktualne saldo: ${0}"
+money-no-permission: "Nie masz uprawnien do zarzadzania pieniedzmi!"
+money-added: "Dodano ${0} do konta {1}"
+money-added-target: "Otrzymales ${0} od administratora!"
+money-set: "Ustawiono saldo gracza {0} na ${1}"
+money-set-target: "Twoje saldo zostalo zmienione przez administratora na ${0}"
+money-usage: "Uzycie: /money | /money add <gracz> <kwota> | /money set <gracz> <kwota>"
+
+# === Menu / GUI ===
+gui-title-main: "Zarzadzanie"
+gui-title-claims: "Moje dzialki"
+gui-title-admin: "Panel Admina"
+gui-title-add-admin: "Dodaj admina"
+gui-balance: "Saldo: ${0}"
+gui-my-claims: "Moje dzialki"
+gui-claim-name: "Dzialka #{0}"
+gui-claim-from: "Od: {0}, {1}, {2}"
+gui-claim-to: "Do: {0}, {1}, {2}"
+gui-claim-area: "Powierzchnia: {0} blokow"
+gui-claim-coop-count: "Zaufani: {0} graczy"
+gui-claim-expired: "WYGASLA!"
+gui-claim-expires-soon: "Wygasa: {0} (wkrotce!)"
+gui-claim-expires: "Wygasa: {0}"
+gui-click-teleport: "Kliknij aby sie teleportowac"
+gui-teleported: "Teleportowano do dzialki #{0}"
+gui-max-size-x: "Max rozmiar X"
+gui-max-size-z: "Max rozmiar Z"
+gui-value: "Wartosc: {0}"
+gui-click-remove: "Kliknij aby usunac"
+gui-add-admin: "Dodaj admina"
+gui-admin-removed: "Usunieto admina: {0}"
+gui-admin-added: "Dodano admina: {0}"
+
+# === Menu show ===
+menu-show-usage: "Uzycie: /menu show <numer dzialki>"
+menu-show-not-found: "Nie masz dzialki o numerze #{0}"
+menu-show-off: "Wylaczono podswietlenie dzialki #{0}"
+menu-show-on: "Wlaczono podswietlenie dzialki #{0}"
+
+# === Plugin ===
+plugin-enabled: "AdvancedClaims 1.21.1 Aktywny!"
